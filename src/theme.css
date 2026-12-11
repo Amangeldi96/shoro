@@ -256,7 +256,7 @@ html { scroll-padding-top: 90px; }
 /* the tilted ticker pokes 1px past the edge; never allow sideways scroll */
 html, body { overflow-x: clip; }
 
-/* ── Protection cover (see protect.js) ────────────── */
+/* Print-only notice (see protect.js). */
 .shield {
   position: fixed;
   inset: 0;
@@ -287,9 +287,6 @@ html, body { overflow-x: clip; }
   text-transform: uppercase;
   color: #8a93a0;
 }
-html.is-shielded .shield { opacity: 1; visibility: visible; transition: none; }
-html.is-shielded body > #root { filter: blur(40px); }
-
 /* Printing / "Save as PDF" gives a blank page with a notice. */
 @media print {
   body > #root { display: none !important; }
