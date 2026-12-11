@@ -1,0 +1,311 @@
+/* ─────────────────────────────────────────────────────────────
+   Шоро — bold type layer.
+   Loaded after shoro.css: Montserrat for display, Onest for text (both cover ү ө ң).
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --display: 'Montserrat Variable', 'Arial Black', Arial, sans-serif;
+  --text: 'Onest Variable', 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3,
+.subtitle, .stage-word, .stage-index strong, .meta span strong,
+.street-photo-caption strong, .street-3d-bottom strong, dialog h2,
+.primary, .eyebrow, .catalog-top h2, .street-v4-kicker, .concept {
+  font-family: var(--display);
+}
+
+/* Headlines that must stay on one line per row (sized down by fitText.js). */
+[data-fit] {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ── Hero ─────────────────────────────────────────── */
+/* Grid/flex children must be allowed to be narrower than a one-line headline,
+   otherwise a long name ("Бозо чычырканак") widens the column instead of shrinking. */
+.hero > *, .street-v4-head, .street-v4-headdesc, .collection > div { min-width: 0; }
+
+.hero h1,
+.hero h1.long {
+  font-size: clamp(46px, 6.2vw, 104px);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  margin: 22px 0 6px;
+  align-self: stretch;
+  color: #fff;
+  background: linear-gradient(176deg, #fff 52%, color-mix(in srgb, var(--light) 85%, #fff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 6px 26px #0008);
+  padding: 0 0.1em 0.06em 0;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
+.subtitle {
+  font-size: clamp(19px, 2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--light);
+}
+
+.desc {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #c9ced6;
+}
+
+.primary {
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 18px 26px;
+  border-radius: 999px;
+  transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+}
+.primary:hover {
+  transform: translateY(-2px) rotate(-1.5deg);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.meta { gap: 30px; font-weight: 600; }
+.meta span strong { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; }
+
+.stage-word {
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  -webkit-text-stroke: 0;
+  color: #ffffff0d;
+}
+.stage-index strong { font-weight: 800; }
+
+/* ── Catalogue ────────────────────────────────────── */
+.catalog-top h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.22em; }
+.flavor b { font-family: var(--text); font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+.flavor { transition: transform 0.2s, border-color 0.2s, background 0.3s; }
+.flavor:hover { transform: translateY(-3px); }
+
+/* ── Running ticker ───────────────────────────────── */
+/* Full-bleed: break out of .shell to the whole screen width. A little extra (106vw)
+   so the tilted ends still reach past both screen edges; html/body clip the overflow. */
+.ticker {
+  width: 106vw;
+  margin: 34px 0 0 calc(50% - 53vw);
+  padding: 18px 0;
+  overflow: hidden;
+  background: var(--accent);
+  transform: rotate(-1.6deg);
+  box-shadow: 0 18px 60px color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: background 0.6s;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 28s linear infinite;
+}
+.ticker-track span {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+.ticker b {
+  font-family: var(--display);
+  font-size: clamp(26px, 3.4vw, 48px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+.ticker b:nth-of-type(even) {
+  color: #14161c;
+}
+.ticker i { font-style: normal; color: var(--light); font-size: 22px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* ── Collection ───────────────────────────────────── */
+.collection h2 {
+  font-size: clamp(28px, 3.2vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.collection p, .street-v4-head p { font-size: 16px; font-weight: 500; }
+
+/* ── Street ───────────────────────────────────────── */
+.street-v4 h2 {
+  font-size: clamp(40px, 5.4vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+.street-v4-headdesc h2 { flex: 1 1 auto; }
+.street-v4-headdesc p { flex: 0 0 auto; }
+.street-photo-caption strong { font-weight: 800; letter-spacing: -0.04em; }
+.street-3d-header h3 { font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; }
+.street-3d-header > div { min-width: 0; flex: 1 1 auto; }
+.street-3d-bottom strong { font-weight: 700; letter-spacing: -0.03em; }
+.street-v4-flavors button, .street-photo-caption a, .street-v4-end a {
+  font-family: var(--text);
+  font-weight: 800;
+}
+
+.street-v4-end h2 {
+  font-size: clamp(28px, 3.8vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.street-v4-end h2 em { color: var(--light); }
+.street-v4 h2 em, .street-v4-end h2 em { font-style: italic; }
+
+dialog h2 { font-weight: 800; letter-spacing: -0.04em; }
+
+/* ── Phones ───────────────────────────────────────── */
+@media (max-width: 720px) {
+  .hero h1, .hero h1.long { font-size: clamp(40px, 12.5vw, 76px); margin: 14px 0 4px; }
+  .subtitle { font-size: 20px; }
+  .desc { font-size: 14px; }
+  .ticker { margin-top: 24px; padding: 13px 0; }
+  .street-v4 h2 { font-size: clamp(38px, 11vw, 64px); }
+  .collection h2 { font-size: clamp(28px, 8vw, 44px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* ── No selecting / copying / dragging ────────────── */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+img, svg, canvas {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* ── Film grain over the whole page ───────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Header polish ────────────────────────────────── */
+/* Full-width bar: edge to edge, content spread with even side padding. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  padding: 0 clamp(16px, 3vw, 56px);
+  background: color-mix(in srgb, #080b12 78%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #ffffff1f;
+}
+nav a { position: relative; font-weight: 700; transition: color 0.2s; }
+nav a:hover { color: #fff; }
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background: var(--light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+nav a:hover::after { transform: scaleX(1); }
+nav a.nav-hot {
+  color: #111;
+  background: var(--light);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transform: rotate(-3deg);
+}
+nav a.nav-hot::after { display: none; }
+html { scroll-padding-top: 90px; }
+/* the tilted ticker pokes 1px past the edge; never allow sideways scroll */
+html, body { overflow-x: clip; }
+
+/* ── Protection cover (see protect.js) ────────────── */
+.shield {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  background: #07090e;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.shield span {
+  font-family: var(--display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(48px, 9vw, 120px);
+  letter-spacing: -0.04em;
+  color: #e3362a;
+}
+.shield small {
+  font-family: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8a93a0;
+}
+html.is-shielded .shield { opacity: 1; visibility: visible; transition: none; }
+html.is-shielded body > #root { filter: blur(40px); }
+
+/* Printing / "Save as PDF" gives a blank page with a notice. */
+@media print {
+  body > #root { display: none !important; }
+  .shield { position: static; opacity: 1; visibility: visible; background: #fff; min-height: 100vh; }
+  .shield small { color: #444; }
+}
+
+/* SVG icons (components/Icon.jsx) sit on the text line like a glyph */
+.icon { display: inline-block; flex: none; vertical-align: -0.14em; }
+button .icon, a .icon { pointer-events: none; }
+
+.site-footer {
+  background: linear-gradient(180deg, transparent, #090d16 75%);
+}
+.site-footer-meta { border-top: 1px solid #ffffff19; }
+.site-footer-meta .foot { border-top: 0; }
+
+.site-footer .street-v4-end { padding-inline: clamp(14px, 4vw, 76px); }
+.site-footer .street-v4-end h2 { font-size: clamp(30px, 4.8vw, 88px); }
